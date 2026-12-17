@@ -515,7 +515,7 @@ button.list-row { cursor: pointer; }
   white-space: nowrap; border: 0;
 }
 .seg-repas{margin:0 0 16px}
-.map{height:min(62vh,560px);border-radius:var(--radius-lg);overflow:hidden;background:var(--fill-2);margin-bottom:8px}
+.map{height:min(62vh,560px);background:#cfe0f0;border-radius:var(--radius-lg);overflow:hidden;background:var(--fill-2);margin-bottom:8px}
 .map-note{margin:8px 16px 16px}
 a.list-row{text-decoration:none;color:var(--accent-text)}
 .leaflet-container{font:inherit}
@@ -632,10 +632,9 @@ h2.sec{font-size:var(--text-title-2);line-height:28px;font-weight:700;margin:8px
 
 
     <section id="v-pistes" aria-labelledby="h-pistes" hidden>
-      <h2 class="sec" id="h-pistes">Pistes des Saisies</h2>
+      <h2 class="sec" id="h-pistes">Plan des pistes</h2>
       <div class="map" id="map" role="region" aria-label="Carte des pistes"></div>
-      <p class="note map-note" id="map-note">Pistes colorées par niveau (vert, bleu, rouge, noir) et remontées mécaniques. Pincez pour zoomer.</p>
-      <div class="list" id="map-acts"></div>
+      <p class="note map-note" id="map-note">Espace Diamant, hiver 2026-27. Pincez pour zoomer, glissez pour vous déplacer.</p>
     </section>
 
     <section id="v-comptes" aria-labelledby="h-comptes" hidden>
@@ -832,23 +831,22 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 <script>
 {
 /* Plan des pistes : fond OpenStreetMap + calque OpenSnowMap. À centrer sur la station. */
-const STATION={nom:"Les Saisies",lat:45.758,lon:6.533,zoom:13,lien:"https://www.lessaisies.com/app/uploads/les-saisies/2026/01/252635PlanoramaSaisies_Hiver_2025-26_HD.pdf"};
 let ready=false;
 window.SKIMAP=()=>{
   if(ready){window.SKIMAP.m&&window.SKIMAP.m.invalidateSize();return}
   ready=true;
+  const W=3741,H=2190;
   const go=()=>{
-    const m=L.map("map",{zoomControl:true,attributionControl:true}).setView([STATION.lat,STATION.lon],STATION.zoom);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
-    L.tileLayer("https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png",{maxZoom:18,attribution:'Pistes © <a href="https://www.opensnowmap.org">OpenSnowMap</a>'}).addTo(m);
-    window.SKIMAP.m=m;setTimeout(()=>m.invalidateSize(),200);
+    const m=L.map("map",{crs:L.CRS.Simple,minZoom:-3,maxZoom:1,zoomSnap:0.25,attributionControl:true});
+    const b=[[0,0],[H,W]];
+    L.imageOverlay("/plan-pistes.jpg?v=1",b,{attribution:"Plan © Espace Diamant / Les Saisies"}).addTo(m);
+    m.setMaxBounds([[-H*0.1,-W*0.1],[H*1.1,W*1.1]]);
+    m.fitBounds(b);
+    window.SKIMAP.m=m;setTimeout(()=>{m.invalidateSize();m.fitBounds(b)},200);
   };
   const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";sc.onload=go;
-  sc.onerror=()=>{document.getElementById("map").innerHTML='<div class="card t-secondary">La carte a besoin de réseau. Réessayez une fois connecté.</div>'};
+  sc.onerror=()=>{document.getElementById("map").innerHTML='<img src="/plan-pistes.jpg?v=1" alt="Plan des pistes de l\'Espace Diamant" style="width:100%;height:auto;display:block">'};
   document.head.appendChild(sc);
-  const acts=document.getElementById("map-acts");
-  acts.innerHTML=STATION.lien?`<a class="list-row" href="${STATION.lien}" target="_blank" rel="noopener"><span>Plan officiel des Saisies (PDF)</span><span class="chev" aria-hidden="true">›</span></a>`:"";
-  acts.hidden=!STATION.lien;
 };
 if(location.hash==="#pistes")window.SKIMAP();
 }
