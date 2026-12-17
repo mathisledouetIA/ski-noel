@@ -517,6 +517,7 @@ button.list-row { cursor: pointer; }
 .seg-repas{margin:0 0 16px}
 .map{height:min(62vh,560px);border-radius:var(--radius-lg);overflow:hidden;background:var(--fill-2);margin-bottom:8px}
 .map-note{margin:8px 16px 16px}
+a.list-row{text-decoration:none;color:var(--accent-text)}
 .leaflet-container{font:inherit}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -846,7 +847,7 @@ window.SKIMAP=()=>{
   sc.onerror=()=>{document.getElementById("map").innerHTML='<div class="card t-secondary">La carte a besoin de réseau. Réessayez une fois connecté.</div>'};
   document.head.appendChild(sc);
   const acts=document.getElementById("map-acts");
-  acts.innerHTML=STATION.lien?`<a class="list-row" href="${STATION.lien}" target="_blank" rel="noopener"><span>Plan officiel de ${STATION.nom}</span><span class="chev" aria-hidden="true">›</span></a>`:"";
+  acts.innerHTML=STATION.lien?`<a class="list-row" href="${STATION.lien}" target="_blank" rel="noopener"><span>Plan officiel des Saisies (PDF)</span><span class="chev" aria-hidden="true">›</span></a>`:"";
   acts.hidden=!STATION.lien;
 };
 if(location.hash==="#pistes")window.SKIMAP();
