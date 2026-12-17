@@ -514,7 +514,7 @@ button.list-row { cursor: pointer; }
   overflow: hidden; clip: rect(0, 0, 0, 0);
   white-space: nowrap; border: 0;
 }
-.seg-repas{margin:0 0 16px}
+.seg-repas{margin:8px 0 4px}
 .map{height:min(62vh,560px);background:#cfe0f0;border-radius:var(--radius-lg);overflow:hidden;background:var(--fill-2);margin-bottom:8px}
 .map-note{margin:8px 16px 16px}
 a.list-row{text-decoration:none;color:var(--accent-text)}
@@ -540,16 +540,24 @@ body{overflow-x:clip}
 .count span{color:rgba(255,255,255,.82);font-size:var(--text-subhead)}
 main.screen{padding-top:20px}
 section[hidden]{display:none}
-h2.sec{font-size:var(--text-title-2);line-height:28px;font-weight:700;margin:8px 4px 12px}
+h2.sec{font-size:var(--text-large-title);line-height:41px;font-weight:700;letter-spacing:-0.02em;margin:0 4px 14px}
+.eyebrow{margin:0 4px;font-size:var(--text-footnote);line-height:18px;font-weight:600;color:var(--label-2);text-transform:uppercase}
+.hcard{position:relative;background:#0b2545;color:#fff;border-radius:var(--radius-lg);height:190px;overflow:hidden;margin-bottom:12px}
+.hcard svg{position:absolute;left:50%;top:12px;width:62%;max-width:300px;transform:translateX(-50%)}
+.hcard-t{position:absolute;left:18px;right:18px;bottom:16px}
+.hcard-t b{display:block;font-size:var(--text-title-1);line-height:34px;font-weight:700}
+.hcard-t span{font-size:var(--text-subhead);color:rgba(255,255,255,.85)}
+.next{margin-bottom:8px}.next[hidden]{display:none}
+.next .k{font-size:var(--text-footnote);font-weight:600;color:var(--accent-text);text-transform:uppercase;line-height:18px}
+.next h3{margin:4px 0 2px;font-size:var(--text-title-2);line-height:28px;font-weight:700}
+.next p{margin:0;color:var(--label-2);font-size:var(--text-subhead);line-height:20px}
+.next .btn{margin-top:14px;border-radius:999px}
+main.screen{padding-top:calc(env(safe-area-inset-top) + 20px)}
 .note{color:var(--label-2);font-size:var(--text-footnote);line-height:18px;margin:-16px 16px 24px}
-.day{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;text-align:left}
-.date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:var(--fill-2)}
-.date small{font-size:var(--text-caption-1);line-height:16px;color:var(--label-2);font-weight:600}
-.date strong{font-size:var(--text-title-3);line-height:22px;font-weight:700}
-.day.today .date{background:var(--accent-fill);color:#fff}
-.day.today .date small{color:#fff}
-.day.xmas .date{background:#c4161c;color:#fff}
-.day.xmas .date small{color:#fff}
+.day{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:14px;text-align:left}
+.date{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:#fff}
+.date small{display:none}
+.date strong{font-size:var(--text-subhead);line-height:1;font-weight:700}
 .dish{display:block;font-weight:600}
 .side{display:block;color:var(--label-2);font-size:var(--text-subhead);line-height:20px;margin-top:2px}
 .tag{display:inline-block;margin-top:6px;font-size:var(--text-caption-1);line-height:16px;font-weight:600;color:var(--label-2)}
@@ -607,22 +615,22 @@ h2.sec{font-size:var(--text-title-2);line-height:28px;font-weight:700;margin:8px
 </style>
 
 <div class="app">
-  <header class="hero">
-    <div class="hero-in">
-      <h1>Ski de Noël</h1>
-      <p>7 personnes · samedi 19 au vendredi 25 décembre 2026</p>
-      <div class="count" id="count"></div>
-    </div>
-  </header>
 
   <main class="screen">
     <section id="v-semaine" aria-labelledby="h-semaine">
+      <p class="eyebrow" id="today-l"></p>
       <h2 class="sec" id="h-semaine">Repas</h2>
+      <div class="hcard">
+        <svg viewBox="0 0 100 50" aria-hidden="true"><polyline points="15,40 32,17 42,29 55,9 70,29 77,21 85,31" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="hcard-t"><b id="count"></b><span>Les Saisies · 7 personnes</span></div>
+      </div>
+      <div class="card next" id="next"></div>
       <div class="segmented seg-repas" role="group" aria-label="Choisir les repas">
         <button type="button" data-r="diners" aria-pressed="true">Dîners</button>
         <button type="button" data-r="midis" aria-pressed="false">Midis et matins</button>
       </div>
       <div id="r-diners">
+        <p class="list-section-header">Du samedi 19 au vendredi 25</p>
         <div class="list" id="days"></div>
         <p class="note">Touchez un soir pour voir ses ingrédients. Soupe du dimanche en double pour lundi, soupe du mardi en double pour mercredi.</p>
       </div>
@@ -631,13 +639,15 @@ h2.sec{font-size:var(--text-title-2);line-height:28px;font-weight:700;margin:8px
 
 
     <section id="v-pistes" aria-labelledby="h-pistes" hidden>
+      <p class="eyebrow">Espace Diamant</p>
       <h2 class="sec" id="h-pistes">Plan des pistes</h2>
       <div class="map" id="map" role="region" aria-label="Carte des pistes"></div>
       <p class="note map-note" id="map-note">Espace Diamant, hiver 2026-27. Pincez pour zoomer, glissez pour vous déplacer.</p>
     </section>
 
     <section id="v-comptes" aria-labelledby="h-comptes" hidden>
-      <h2 class="sec" id="h-comptes">Comptes du séjour</h2>
+      <p class="eyebrow">Les 7 du séjour</p>
+      <h2 class="sec" id="h-comptes">Comptes</h2>
       <div class="card total" id="c-total"></div>
       <button class="btn btn--prominent btn--block" id="c-add" type="button">Ajouter une dépense</button>
       <p class="sync" id="c-sync" role="status"></p>
@@ -707,11 +717,17 @@ const now=new Date(),y=now.getFullYear(),m=now.getMonth(),dd=now.getDate();
 const todayD=(y===2026&&m===11)?dd:0;
 /* Compte à rebours */
 const start=new Date(2026,11,19),diff=Math.round((new Date(y,m,dd)-start)/864e5);
-$("count").innerHTML=diff<0?`<b>J−${-diff}</b><span>avant le départ</span>`:diff<7?`<b>Jour ${diff+1}</b><span>sur 7</span>`:`<b>Bon retour</b><span>à l'année prochaine</span>`;
+$("count").textContent=diff<0?`J−${-diff}`:diff<7?`Jour ${diff+1} sur 7`:"Bon retour !";
+$("today-l").textContent=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const COLORS=["#b35900","#1a7f37","#0062ce","#8944ab","#00708a","#c4161c","#5e5ce6"];
+{const i=diff<0?0:diff<7?diff:-1;
+ if(i<0)$("next").hidden=true;else{const x=DAYS[i];
+  $("next").innerHTML=`<div class="k">${diff<0?"Premier soir · "+x.n.toLowerCase():"Ce soir · "+x.n.toLowerCase()}</div><h3>${esc(x.dish)}</h3><p>${esc(x.side)}${x.tag?" · "+esc(x.tag):""}</p><button class="btn btn--prominent" type="button" data-i="${i}">Voir les ingrédients</button>`;
+  $("next").querySelector("button").onclick=()=>openSheet(i);}}
 /* Dîners */
 $("days").innerHTML=DAYS.map((x,i)=>`<button class="list-row day${x.d===todayD?" today":""}${x.xmas?" xmas":""}" data-i="${i}" aria-label="${esc(x.n+" "+x.d+" : "+x.dish)}">
- <span class="date"><small>${x.w}</small><strong>${x.d}</strong></span>
- <span><span class="dish">${esc(x.dish)}</span><span class="side">${esc(x.side)}</span>${x.d===todayD?'<span class="tag">Ce soir</span>':x.tag?`<span class="tag">${esc(x.tag)}</span>`:""}</span>
+ <span class="date" style="background:${COLORS[i]}"><small>${x.w}</small><strong>${x.d}</strong></span>
+ <span><span class="dish">${esc(x.dish)}</span><span class="side">${esc(x.n)} · ${esc(x.side)}</span>${x.d===todayD?'<span class="tag">Ce soir</span>':x.tag?`<span class="tag">${esc(x.tag)}</span>`:""}</span>
  <span class="chev" aria-hidden="true">›</span></button>`).join("");
 /* Feuille */
 let last=null;
