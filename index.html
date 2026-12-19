@@ -609,6 +609,26 @@ main.screen{padding-top:calc(env(safe-area-inset-top) + 20px)}
 .form .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .form .acts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .err{color:var(--bad-text);font-size:var(--text-footnote);margin:10px 4px 0;min-height:18px}
+.wx-now{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:var(--night);color:#fff;border-radius:var(--radius-lg);padding:20px;margin-bottom:12px}
+.wx-now .ico{font-size:64px;line-height:1;grid-row:span 2}
+.wx-now .t{font-size:56px;line-height:1;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.wx-now .l{font-size:var(--text-subhead);color:rgba(255,255,255,.85)}
+.wx-now .facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.wx-now .facts div{font-size:var(--text-caption-1);color:rgba(255,255,255,.75);line-height:16px}
+.wx-now .facts b{display:block;font-size:var(--text-headline);color:#fff;font-weight:600;line-height:22px}
+.wx-hours{display:flex;gap:6px;overflow-x:auto;padding:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.wx-hours>div{flex:0 0 56px;text-align:center;scroll-snap-align:start;font-size:var(--text-footnote);line-height:18px}
+.wx-hours .e{font-size:24px;line-height:32px;display:block}
+.wx-hours .h{color:var(--label-2)}
+.wx-hours b{font-variant-numeric:tabular-nums}
+.wx-hours .sn{display:block;color:var(--accent-text);font-size:var(--text-caption-2);min-height:14px}
+.wx-day{display:grid;grid-template-columns:4.2em 32px 1fr auto;gap:10px;align-items:center}
+.wx-day .dn{font-weight:600}.wx-day .dn small{display:block;font-weight:400;color:var(--label-2);font-size:var(--text-caption-1);line-height:16px}
+.wx-day .e{font-size:26px;text-align:center}
+.wx-day .info{color:var(--label-2);font-size:var(--text-footnote);line-height:18px}
+.wx-day .info .sn{color:var(--accent-text);font-weight:600}
+.wx-day .tt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.wx-day .tt span{color:var(--label-2);margin-left:6px}
+.wx-msg{color:var(--label-2);font-size:var(--text-subhead);padding:24px 4px}
 :root{--ok-text:#1a7f37;--bad-text:#c4161c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok-text:#30d158;--bad-text:#ff6961}}
 :root[data-theme="dark"]{--ok-text:#30d158;--bad-text:#ff6961}
@@ -645,6 +665,24 @@ main.screen{padding-top:calc(env(safe-area-inset-top) + 20px)}
       <p class="note map-note" id="map-note">Espace Diamant, hiver 2026-27. Pincez pour zoomer, glissez pour vous déplacer.</p>
     </section>
 
+    <section id="v-meteo" aria-labelledby="h-meteo" hidden>
+      <p class="eyebrow" id="wx-eyebrow">Hauteluce · Les Saisies</p>
+      <h2 class="sec" id="h-meteo">Météo</h2>
+      <div class="segmented seg-wx" role="group" aria-label="Choisir le lieu">
+        <button type="button" data-p="0" aria-pressed="true">Les Saisies 1 650 m</button>
+        <button type="button" data-p="1" aria-pressed="false">Hauteluce 1 150 m</button>
+      </div>
+      <div id="wx"><p class="wx-msg">Chargement de la météo…</p></div>
+      <p class="sync" id="wx-sync" role="status"></p>
+      <div class="list-section-header">Sources officielles</div>
+      <div class="list">
+        <a class="list-row" href="https://meteofrance.com/previsions-meteo-france/les-saisies/73620" target="_blank" rel="noopener"><span>Météo-France, Les Saisies</span><span class="chevron">›</span></a>
+        <a class="list-row" href="https://meteofrance.com/previsions-meteo-france/hauteluce/73620" target="_blank" rel="noopener"><span>Météo-France, Hauteluce</span><span class="chevron">›</span></a>
+        <a class="list-row" href="https://www.lessaisies.com/" target="_blank" rel="noopener"><span>Les Saisies : pistes ouvertes, webcams</span><span class="chevron">›</span></a>
+      </div>
+      <p class="note" style="margin-top:8px">Prévisions Open-Meteo (modèles Météo-France et européens), mises à jour à chaque ouverture. La hauteur de neige est une estimation du modèle, pas le relevé de la station.</p>
+    </section>
+
     <section id="v-comptes" aria-labelledby="h-comptes" hidden>
       <p class="eyebrow">Les 7 du séjour</p>
       <h2 class="sec" id="h-comptes">Comptes</h2>
@@ -666,6 +704,8 @@ main.screen{padding-top:calc(env(safe-area-inset-top) + 20px)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/></svg>Repas</button>
     <button class="tab" data-v="pistes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Pistes</button>
+    <button class="tab" data-v="meteo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M9 2v1.5M3 8h1.5M4.8 3.8l1 1M13.2 3.8l-1 1"/><path d="M8 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 20z"/></svg>Météo</button>
     <button class="tab" data-v="comptes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg>Comptes</button>
   </nav>
@@ -745,8 +785,8 @@ window.SKI={showSheet,closeSheet,esc};
 $("meals").innerHTML=MEALS.map(([t,s,items])=>`<div class="list-section-header">${esc(t)} · ${esc(s)}</div><div class="list">`+items.map(([p,qt])=>`<div class="list-row"><span>${esc(p)}</span><span class="row-q">${esc(qt)}</span></div>`).join("")+`</div>`).join("");
 /* Onglets */
 document.querySelectorAll(".seg-repas button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".seg-repas button").forEach(o=>o.setAttribute("aria-pressed",o===b));$("r-diners").hidden=b.dataset.r!=="diners";$("r-midis").hidden=b.dataset.r!=="midis"});
-const views=["semaine","pistes","comptes"];
-const show=v=>{if(!views.includes(v))v="semaine";views.forEach(n=>$("v-"+n).hidden=n!==v);if(v==="pistes"&&window.SKIMAP)window.SKIMAP();
+const views=["semaine","pistes","meteo","comptes"];
+const show=v=>{if(!views.includes(v))v="semaine";views.forEach(n=>$("v-"+n).hidden=n!==v);if(v==="pistes"&&window.SKIMAP)window.SKIMAP();if(v==="meteo"&&window.SKIWX)window.SKIWX();
  document.querySelectorAll(".tab").forEach(t=>t.dataset.v===v?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));};
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{location.hash=t.dataset.v;show(t.dataset.v);scrollTo(0,0)});
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
@@ -864,6 +904,69 @@ window.SKIMAP=()=>{
   document.head.appendChild(sc);
 };
 if(location.hash==="#pistes")window.SKIMAP();
+}
+</script>
+<script>
+{
+/* Météo : Open-Meteo (gratuit, sans clé). Dernière réponse gardée sur le téléphone pour le hors-ligne. */
+const PLACES=[{n:"Les Saisies",lat:45.7569,lon:6.5333,alt:1650},{n:"Hauteluce",lat:45.7497,lon:6.5839,alt:1150}];
+const KEY="ski2026-meteo";
+const $=id=>document.getElementById(id);
+const WMO={0:["☀️","Grand soleil"],1:["🌤️","Plutôt ensoleillé"],2:["⛅","Éclaircies"],3:["☁️","Couvert"],45:["🌫️","Brouillard"],48:["🌫️","Brouillard givrant"],51:["🌦️","Bruine légère"],53:["🌦️","Bruine"],55:["🌧️","Bruine forte"],56:["🌧️","Bruine verglaçante"],57:["🌧️","Bruine verglaçante"],61:["🌧️","Pluie faible"],63:["🌧️","Pluie"],65:["🌧️","Forte pluie"],66:["🌧️","Pluie verglaçante"],67:["🌧️","Pluie verglaçante"],71:["🌨️","Neige faible"],73:["🌨️","Neige"],75:["❄️","Fortes chutes de neige"],77:["🌨️","Grains de neige"],80:["🌦️","Averses"],81:["🌧️","Averses"],82:["⛈️","Fortes averses"],85:["🌨️","Averses de neige"],86:["❄️","Fortes averses de neige"],95:["⛈️","Orage"],96:["⛈️","Orage et grêle"],99:["⛈️","Orage et grêle"]};
+const w=c=>WMO[c]||["🌡️","—"];
+const ico=(c,day)=>day===0&&(c===0||c===1)?"🌙":w(c)[0];
+const r=x=>Math.round(x);
+const cm=x=>x>=0.5?(x<10?String(Math.round(x*10)/10).replace(".",","):r(x))+" cm":"";
+let place=0,data=null,loading=false;
+const url=()=>"https://api.open-meteo.com/v1/forecast?latitude="+PLACES.map(p=>p.lat)+"&longitude="+PLACES.map(p=>p.lon)+"&elevation="+PLACES.map(p=>p.alt)
+ +"&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,is_day"
+ +"&hourly=temperature_2m,weather_code,snowfall,precipitation_probability,is_day,snow_depth,freezing_level_height"
+ +"&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max,wind_gusts_10m_max,sunrise,sunset"
+ +"&timezone=Europe%2FParis&forecast_days=8";
+const hm=s=>s.slice(11,16).replace(":"," h ");
+function render(){
+ const box=$("wx");
+ if(!data){box.innerHTML='<p class="wx-msg">Météo indisponible sans réseau. Réessayez dès que le téléphone capte.</p>';return}
+ const d=data.list[place],c=d.current,H=d.hourly,D=d.daily;
+ const now=c.time.slice(0,13);let i0=H.time.findIndex(t=>t.slice(0,13)>=now);if(i0<0)i0=0;
+ const depth=H.snow_depth[i0],frz=H.freezing_level_height[i0];
+ let h='<div class="wx-now"><span class="ico" aria-hidden="true">'+ico(c.weather_code,c.is_day)+'</span><span class="t">'+r(c.temperature_2m)+'°</span>'
+  +'<span class="l">'+w(c.weather_code)[1]+' · ressenti '+r(c.apparent_temperature)+'°</span>'
+  +'<div class="facts"><div><b>'+r(c.wind_speed_10m)+' km/h</b>vent, rafales '+r(c.wind_gusts_10m)+'</div>'
+  +'<div><b>'+(depth!=null?r(depth*100)+' cm':'—')+'</b>neige au sol (estim.)</div>'
+  +'<div><b>'+(frz!=null?(Math.round(frz/50)*50).toLocaleString("fr-FR")+' m':'—')+'</b>limite pluie-neige (0°)</div></div></div>';
+ h+='<div class="list-section-header">Prochaines heures</div><div class="card wx-hours" style="padding:12px">';
+ for(let i=i0;i<Math.min(i0+24,H.time.length);i++){
+  const sn=cm(H.snowfall[i]),pp=H.precipitation_probability[i];
+  h+='<div><span class="h">'+(i===i0?"Maint.":H.time[i].slice(11,13)+" h")+'</span><span class="e" aria-label="'+w(H.weather_code[i])[1]+'">'+ico(H.weather_code[i],H.is_day[i])+'</span><b>'+r(H.temperature_2m[i])+'°</b><span class="sn">'+(sn?"❄ "+sn:pp>=30?pp+" %":"")+'</span></div>';
+ }
+ h+='</div><div class="list-section-header">8 jours</div><div class="list">';
+ D.time.forEach((t,i)=>{
+  const dt=new Date(t+"T12:00");const name=i===0?"Auj.":dt.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","");
+  const sn=cm(D.snowfall_sum[i]);const xmas=t.endsWith("-12-24")||t.endsWith("-12-25");
+  const info=[w(D.weather_code[i])[1]];if(sn)info.push('<span class="sn">❄ '+sn+'</span>');else if(D.precipitation_probability_max[i]>=30)info.push("pluie/neige "+D.precipitation_probability_max[i]+" %");
+  if(D.wind_gusts_10m_max[i]>=50)info.push("rafales "+r(D.wind_gusts_10m_max[i])+" km/h");
+  h+='<div class="list-row wx-day"><span class="dn">'+name+'<small>'+dt.getDate()+(xmas?" 🎄":"")+'</small></span><span class="e" aria-hidden="true">'+w(D.weather_code[i])[0]+'</span><span class="info">'+info.join(" · ")+'</span><span class="tt">'+r(D.temperature_2m_max[i])+'°<span>'+r(D.temperature_2m_min[i])+'°</span></span></div>';
+ });
+ h+='</div><p class="sync">Soleil : lever '+hm(D.sunrise[0])+', coucher '+hm(D.sunset[0])+'.</p>';
+ box.innerHTML=h;
+ $("wx-sync").textContent=(data.offline?"Hors connexion. ":"")+"Mis à jour "+new Date(data.at).toLocaleString("fr-FR",{weekday:"long",hour:"2-digit",minute:"2-digit"}).replace(":"," h ")+".";
+}
+async function load(){
+ if(loading)return;loading=true;
+ try{
+  const res=await fetch(url(),{cache:"no-store"});if(!res.ok)throw 0;
+  let j=await res.json();if(!Array.isArray(j))j=[j];
+  data={at:Date.now(),list:j};try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+ }catch(e){
+  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){data=s;data.offline=true}}catch(_){}
+ }
+ loading=false;render();
+}
+document.querySelectorAll(".seg-wx button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".seg-wx button").forEach(o=>o.setAttribute("aria-pressed",o===b));place=+b.dataset.p;render()});
+window.SKIWX=()=>{if(!data||Date.now()-data.at>15*60e3||data.offline)load();else render()};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!$("v-meteo").hidden)window.SKIWX()});
+if(location.hash==="#meteo")window.SKIWX();
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>
